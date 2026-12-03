@@ -34,6 +34,30 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.lb_backend_address_pools : (
+        v.synchronous_mode == null || (contains(["Automatic", "Manual"], v.synchronous_mode))
+      )
+    ])
+    error_message = "must be one of: Automatic, Manual"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.lb_backend_address_pools : (
+        v.tunnel_interface == null || alltrue([for item in v.tunnel_interface : (contains(["External", "Internal", "None"], item.type))])
+      )
+    ])
+    error_message = "must be one of: External, Internal, None"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.lb_backend_address_pools : (
+        v.tunnel_interface == null || alltrue([for item in v.tunnel_interface : (contains(["Native", "None", "VXLAN"], item.protocol))])
+      )
+    ])
+    error_message = "must be one of: Native, None, VXLAN"
+  }
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
