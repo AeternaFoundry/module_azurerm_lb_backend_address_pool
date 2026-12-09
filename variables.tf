@@ -7,6 +7,11 @@ Required:
 Optional:
     - synchronous_mode
     - virtual_network_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
     - tunnel_interface (block):
         - identifier (required)
         - port (required)
@@ -19,6 +24,12 @@ EOT
     name               = string
     synchronous_mode   = optional(string)
     virtual_network_id = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
     tunnel_interface = optional(list(object({
       identifier = number
       port       = number
